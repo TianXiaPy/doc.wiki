@@ -43,8 +43,11 @@ owner = (br % 2, bc % 2)
 
 # 最核心的公式
 block_row = i / mb
+
 block_col = j / nb
+
 proc_row  = block_row % Pr
+
 proc_col  = block_col % Pc
 
 
