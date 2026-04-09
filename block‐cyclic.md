@@ -50,4 +50,36 @@ proc_row  = block_row % Pr
 
 proc_col  = block_col % Pc
 
+# global2local
+global -> owner/local
+
+br = i / mb
+
+bc = j / nb
+
+pr = br % Pr
+
+pc = bc % Pc
+
+lr = (br / Pr) * mb + (i % mb)
+
+lc = (bc / Pc) * nb + (j % nb)
+
+# local -> global
+local/process -> global
+
+lbr = lr / mb
+
+lbc = lc / nb
+
+br = lbr * Pr + pr
+
+bc = lbc * Pc + pc
+
+i = br * mb + (lr % mb)
+
+j = bc * nb + (lc % nb)
+
+
+
 
