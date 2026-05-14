@@ -8,3 +8,5 @@ or
 
 [OpenMPI网站](https://www.open-mpi.org/)
 这个网站包含MPI标准文档
+
+mpi的ssh功能支持将进程分配到多个主机上，主机之间通过共享磁盘读取可执行程序。
