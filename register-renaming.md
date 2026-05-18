@@ -38,3 +38,9 @@ CPU 内部可能重命名成：
 `
 
 4. 它主要解决 WAR 和 WAW 假依赖
+
+5. 测试
+Register renaming 之后，false dependencies 是否还存在？性能会变好吗？
+答案是：false dependencies 基本被消掉了，所以 CPI 从 1 降到 2/6 = 0.33。
+
+<img width="958" height="491" alt="image" src="https://github.com/user-attachments/assets/b0e01570-9428-488e-ba0d-7bc5ed407b6b" />
