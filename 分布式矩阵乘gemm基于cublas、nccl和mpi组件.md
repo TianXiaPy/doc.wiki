@@ -33,3 +33,11 @@
         }
     }
 `
+
+buffer 0 正在算
+buffer 1 正在收
+
+下一轮：
+
+buffer 1 正在算
+buffer 0 正在收
