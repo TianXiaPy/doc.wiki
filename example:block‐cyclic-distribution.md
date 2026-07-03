@@ -1,4 +1,4 @@
-# 1D/2D distribution
+# 2D distribution
 
 Scalapack使用一维或者二维block-cyclic distribution来处理稠密矩阵。
 一维情况下，行块大小为MB，或者列块大小为NB来在进程间分发稠密矩阵。二维情况下，按照MBxNB块来分配矩阵。
@@ -7,6 +7,7 @@ Scalapack使用一维或者二维block-cyclic distribution来处理稠密矩阵�
 
 矩阵按照分块scatter以后，在每个rank的本地存储，需要考虑leading dimension问题，所以针对具有本地矩阵，又LLD参数，具体计算参考cublasMpNumproc用于计算本地矩阵块行和列
 
+**计算local矩阵行和列数**
 ```
 int64_t cublasMpNumroc(
         int64_t n,      //Number of rows or columns in the global distributed matrix.
