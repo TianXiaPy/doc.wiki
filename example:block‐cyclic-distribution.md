@@ -1,4 +1,4 @@
-# 1 2D distribution
+# 1) 2D distribution
 
 Scalapack使用一维或者二维block-cyclic distribution来处理稠密矩阵。
 一维情况下，行块大小为MB，或者列块大小为NB来在进程间分发稠密矩阵。二维情况下，按照MBxNB块来分配矩阵。
@@ -24,7 +24,7 @@ The number of rows of a matrix     and the number of columns of a matrix that a 
 
 
 
-# 2 如何描述一个全局子矩阵
+# 2) 如何描述一个全局子矩阵
 
 描述一个全局矩阵的子矩阵，通常用到6个参数(M, N, A, IA, JA, DESCA)
 
@@ -33,7 +33,7 @@ The number of rows of a matrix     and the number of columns of a matrix that a 
 * (IA, JA)表示子矩阵起始行或者列位置，1-based
 * descA 矩阵描述符
 
-## 2.1 描述符desc参数如下
+## 2.1) 描述符desc参数如下
 
 ![Content of the array descriptor for in-core dense matrices](https://www.netlib.org/scalapack/slug/img303.gif)
 
