@@ -31,7 +31,7 @@ The number of rows of a matrix     and the number of columns of a matrix that a 
 * M, N为全局子矩阵的行(M)或者列数(N)
 * 一个指针A，指向存储全局矩阵空间首地址
 * (IA, JA)表示子矩阵起始行或者列位置，1-based
-* descA 矩阵描述符
+* descA 矩阵描述符(描述符里的M和N跟外面的一样，表示实际A矩阵的存储是尺寸， 但跟cublasMpGemm（M，N，K)里的M，N不是一个意思）
 
 ## 描述符desc参数如下
 
