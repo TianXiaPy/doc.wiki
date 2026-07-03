@@ -33,3 +33,6 @@ The number of rows of a matrix     and the number of columns of a matrix that a 
 * (IA, JA)表示子矩阵起始行或者列位置，1-based
 * descA 矩阵描述符
 
+## 描述符desc参数如下
+
+![Content of the array descriptor for in-core dense matrices](https://www.netlib.org/scalapack/slug/img303.gif)
