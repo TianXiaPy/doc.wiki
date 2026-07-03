@@ -31,8 +31,16 @@ The number of rows of a matrix     and the number of columns of a matrix that a 
 * M, N为全局子矩阵的行(M)或者列数(N)
 * 一个指针A，指向存储全局矩阵空间首地址
 * (IA, JA)表示子矩阵起始行或者列位置，1-based
-* descA 矩阵描述符(描述符里的M和N跟外面的一样，表示实际A矩阵的存储是尺寸， 但跟cublasMpGemm（M，N，K)里的M，N不是一个意思）
+* descA 矩阵描述符
 
 ## 描述符desc参数如下
 
 ![Content of the array descriptor for in-core dense matrices](https://www.netlib.org/scalapack/slug/img303.gif)
+
+关于，cublasMpGemm(hanlde, transA, transB, m, n, k, alpha, a, ia, ja, descA...)
+
+描述符descA里的M和N表示实际A矩阵的存储是尺寸， 但跟cublasMpGemm外面的m，n不是一个意思。外面做的是：
+
+C=αop(A)op(B)+βC
+
+其中 op(A) 是 m×k，op(B) 是 k×n，C 是 m×n。
