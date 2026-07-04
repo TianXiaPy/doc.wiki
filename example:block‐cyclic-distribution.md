@@ -39,7 +39,7 @@ The number of rows of a matrix     and the number of columns of a matrix that a 
 
 关于，cublasMpGemm(hanlde, transA, transB, m, n, k, alpha, a, ia, ja, descA...)
 
-描述符descA里的M和N表示实际A矩阵的存储是尺寸， 但跟cublasMpGemm外面的m，n不是一个意思。外面做的是：
+描述符descA里的M和N表示实际A矩阵的存储尺寸， 但跟cublasMpGemm外面的m，n不是一个意思。外面做的是：
 
 C=αop(A)op(B)+βC
 
