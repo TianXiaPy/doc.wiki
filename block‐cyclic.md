@@ -50,36 +50,50 @@ proc_row  = block_row % Pr
 
 proc_col  = block_col % Pc
 
-# global2local
-global -> owner/local
+# 相关链接
 
-br = i / mb
+推荐度 | 资料 | 为什么看
+-- | -- | --
+⭐⭐⭐⭐⭐ | ScaLAPACK Users’ Guide: The Two-dimensional Block-Cyclic Distribution | 最官方、最核心。直接解释 2D block-cyclic 是 ScaLAPACK dense matrix 的标准布局，包含进程网格、块大小 MB/NB、为什么比 1D 更平衡。(Netlib)
+⭐⭐⭐⭐⭐ | ScaLAPACK Users’ Guide: Local Storage Scheme and Block-Cyclic Mapping | 你现在纠结的 “global block 怎么映射到本地内存 / local index” 就该看这个。它讲同一进程上的块如何在 local memory 里排列。(Netlib)
+⭐⭐⭐⭐ | ScaLAPACK Users’ Guide: Example | 有具体例子，说明 1D/2D block-cyclic 是 block/cyclic distribution 的推广，适合配合手画 4×4、8×8 小矩阵理解。(Netlib)
+⭐⭐⭐⭐ | Netlib ScaLAPACK project page | 官方入口。说明 ScaLAPACK 的核心思想包括 dense matrix 使用 block-cyclic distribution，以及它面向 distributed-memory linear algebra。(Netlib)
+⭐⭐⭐⭐ | LAPACK Working Note / ScaLAPACK design paper | 更偏论文背景，讲为什么 block-cyclic 对 load balance、communication、scalability 重要。适合写文档或给算法设计找引用。(GWDG User)
+⭐⭐⭐⭐ | Intel oneMKL: ScaLAPACK Array Descriptors | 很实用，官方解释 ScaLAPACK descriptor 里保存了 global matrix 到 process/memory location 的映射信息。适合理解 DESCINIT, LLD, MB, NB, RSRC, CSRC。(Intel)
+⭐⭐⭐⭐ | NVIDIA cuBLASMp documentation | 如果你在做 NCCL + cuBLASMp / GPU distributed GEMM，这个最贴近你的场景。cuBLASMp 明确兼容 2D block-cyclic layout，并提供 PBLAS-like C API。(NVIDIA Docs)
+⭐⭐⭐⭐ | cuBLASMp Getting Started / Introduction | NVIDIA 官方入门，说明 cuBLASMp 用 2D block-cyclic 做 load balancing，并保持与 PBLAS routines 的兼容。(NVIDIA Docs)
+⭐⭐⭐ | NVIDIA nvmath-python distributed operand distribution | 讲 distributed dense linear algebra 时输入矩阵必须符合 cuBLASMp 支持的 PBLAS 2D block-cyclic distribution。适合看现代 API 怎么抽象 distribution。(NVIDIA Docs)
+⭐⭐⭐ | SLATE Users’ Guide | SLATE 是更现代的 dense linear algebra 库，默认也使用类似 ScaLAPACK 的 2D block-cyclic tile distribution。适合对比传统 ScaLAPACK 和现代 tile/task-based 设计。(icl.utk.edu)
+⭐⭐⭐ | MathWorks codistributor2dbc | 文档比较直观，讲 2-D block-cyclic codistributor 如何按矩形 worker grid 和 block size 分布二维矩阵。适合快速看概念图和 API 表达。(MathWorks)
+⭐⭐⭐ | Berkeley CS267 / Demmel lecture notes | 学术课件风格，讲 1D vs 2D block cyclic 对并行度和 Gaussian elimination 的影响。适合理解“为什么不是简单按行/列切”。(people.eecs.berkeley.edu)
 
-bc = j / nb
+</body></html><!--EndFragment-->
+</body>
+</html>| 推荐度   | 资料                                                                        | 为什么看                                                                                                                                                 |
+| ----- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ⭐⭐⭐⭐⭐ | **ScaLAPACK Users’ Guide: The Two-dimensional Block-Cyclic Distribution** | 最官方、最核心。直接解释 2D block-cyclic 是 ScaLAPACK dense matrix 的标准布局，包含进程网格、块大小 MB/NB、为什么比 1D 更平衡。([[Netlib](https://www.netlib.org/scalapack/slug/node75.html?utm_source=chatgpt.com)][1])                                               |
+| ⭐⭐⭐⭐⭐ | **ScaLAPACK Users’ Guide: Local Storage Scheme and Block-Cyclic Mapping** | 你现在纠结的 “global block 怎么映射到本地内存 / local index” 就该看这个。它讲同一进程上的块如何在 local memory 里排列。([[Netlib](https://www.netlib.org/scalapack/slug/node76.html?utm_source=chatgpt.com)][2])                                                      |
+| ⭐⭐⭐⭐  | **ScaLAPACK Users’ Guide: Example**                                       | 有具体例子，说明 1D/2D block-cyclic 是 block/cyclic distribution 的推广，适合配合手画 4×4、8×8 小矩阵理解。([[Netlib](https://www.netlib.org/scalapack/slug/node78.html?utm_source=chatgpt.com)][3])                                                       |
+| ⭐⭐⭐⭐  | **Netlib ScaLAPACK project page**                                         | 官方入口。说明 ScaLAPACK 的核心思想包括 dense matrix 使用 block-cyclic distribution，以及它面向 distributed-memory linear algebra。([[Netlib](https://www.netlib.org/scalapack/?utm_source=chatgpt.com)][4])                            |
+| ⭐⭐⭐⭐  | **LAPACK Working Note / ScaLAPACK design paper**                          | 更偏论文背景，讲为什么 block-cyclic 对 load balance、communication、scalability 重要。适合写文档或给算法设计找引用。([[GWDG User](https://wwwuser.gwdguser.de/~parallel/parallelrechner/scalapack/lawns/lawn80.pdf?utm_source=chatgpt.com)][5])                                                 |
+| ⭐⭐⭐⭐  | **Intel oneMKL: ScaLAPACK Array Descriptors**                             | 很实用，官方解释 ScaLAPACK descriptor 里保存了 global matrix 到 process/memory location 的映射信息。适合理解 `DESCINIT`, `LLD`, `MB`, `NB`, `RSRC`, `CSRC`。([[Intel](https://www.intel.com/content/www/us/en/docs/onemkl/developer-reference-c/2023-0/scalapack-array-descriptors.html?utm_source=chatgpt.com)][6])     |
+| ⭐⭐⭐⭐  | **NVIDIA cuBLASMp documentation**                                         | 如果你在做 NCCL + cuBLASMp / GPU distributed GEMM，这个最贴近你的场景。cuBLASMp 明确兼容 2D block-cyclic layout，并提供 PBLAS-like C API。([[NVIDIA Docs](https://docs.nvidia.com/cuda/cublasmp/index.html?utm_source=chatgpt.com)][7])                  |
+| ⭐⭐⭐⭐  | **cuBLASMp Getting Started / Introduction**                               | NVIDIA 官方入门，说明 cuBLASMp 用 2D block-cyclic 做 load balancing，并保持与 PBLAS routines 的兼容。([[NVIDIA Docs](https://docs.nvidia.com/cuda/cublasmp/getting_started/index.html?utm_source=chatgpt.com)][8])                                                |
+| ⭐⭐⭐   | **NVIDIA nvmath-python distributed operand distribution**                 | 讲 distributed dense linear algebra 时输入矩阵必须符合 cuBLASMp 支持的 PBLAS 2D block-cyclic distribution。适合看现代 API 怎么抽象 distribution。([[NVIDIA Docs](https://docs.nvidia.com/cuda/nvmath-python/latest/distributed-apis/distribution.html?utm_source=chatgpt.com)][9])          |
+| ⭐⭐⭐   | **SLATE Users’ Guide**                                                    | SLATE 是更现代的 dense linear algebra 库，默认也使用类似 ScaLAPACK 的 2D block-cyclic tile distribution。适合对比传统 ScaLAPACK 和现代 tile/task-based 设计。([[icl.utk.edu](https://icl.utk.edu/files/publications/2020/icl-utk-1664-2020.pdf?utm_source=chatgpt.com)][10]) |
+| ⭐⭐⭐   | **MathWorks codistributor2dbc**                                           | 文档比较直观，讲 2-D block-cyclic codistributor 如何按矩形 worker grid 和 block size 分布二维矩阵。适合快速看概念图和 API 表达。([[MathWorks](https://www.mathworks.com/help/parallel-computing/codistributor2dbc.html?utm_source=chatgpt.com)][11])                                     |
+| ⭐⭐⭐   | **Berkeley CS267 / Demmel lecture notes**                                 | 学术课件风格，讲 1D vs 2D block cyclic 对并行度和 Gaussian elimination 的影响。适合理解“为什么不是简单按行/列切”。([[people.eecs.berkeley.edu](https://people.eecs.berkeley.edu/~demmel/cs267/lecture13X/lecture13X.html?utm_source=chatgpt.com)][12])                                    |
 
-pr = br % Pr
-
-pc = bc % Pc
-
-lr = (br / Pr) * mb + (i % mb)
-
-lc = (bc / Pc) * nb + (j % nb)
-
-# local -> global
-local/process -> global
-
-lbr = lr / mb
-
-lbc = lc / nb
-
-br = lbr * Pr + pr
-
-bc = lbc * Pc + pc
-
-i = br * mb + (lr % mb)
-
-j = bc * nb + (lc % nb)
-
-
-
+[1]: https://www.netlib.org/scalapack/slug/node75.html?utm_source=chatgpt.com "The Two-dimensional Block-Cyclic Distribution"
+[2]: https://www.netlib.org/scalapack/slug/node76.html?utm_source=chatgpt.com "Local Storage Scheme and Block-Cyclic Mapping"
+[3]: https://www.netlib.org/scalapack/slug/node78.html?utm_source=chatgpt.com "Example"
+[4]: https://www.netlib.org/scalapack/?utm_source=chatgpt.com "ScaLAPACK — Scalable Linear Algebra PACKage"
+[5]: https://wwwuser.gwdguser.de/~parallel/parallelrechner/scalapack/lawns/lawn80.pdf?utm_source=chatgpt.com "THE DESIGN AND IMPLEMENTATION OF THE SCALAPACK ..."
+[6]: https://www.intel.com/content/www/us/en/docs/onemkl/developer-reference-c/2023-0/scalapack-array-descriptors.html?utm_source=chatgpt.com "ScaLAPACK Array Descriptors"
+[7]: https://docs.nvidia.com/cuda/cublasmp/index.html?utm_source=chatgpt.com "cuBLASMp: A High-Performance CUDA Library for ..."
+[8]: https://docs.nvidia.com/cuda/cublasmp/getting_started/index.html?utm_source=chatgpt.com "Getting Started — cuBLASMp"
+[9]: https://docs.nvidia.com/cuda/nvmath-python/latest/distributed-apis/distribution.html?utm_source=chatgpt.com "Operand distribution — NVIDIA nvmath-python"
+[10]: https://icl.utk.edu/files/publications/2020/icl-utk-1664-2020.pdf?utm_source=chatgpt.com "10 SLATE Users' Guide"
+[11]: https://www.mathworks.com/help/parallel-computing/codistributor2dbc.html?utm_source=chatgpt.com "codistributor2dbc - 2-D block-cyclic distribution scheme for ..."
+[12]: https://people.eecs.berkeley.edu/~demmel/cs267/lecture13X/lecture13X.html?utm_source=chatgpt.com "CS267: Notes for Lecture 13, Feb 28, 1995 (cont)"
 
