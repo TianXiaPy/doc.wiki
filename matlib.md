@@ -12,3 +12,5 @@ Welcome to the mathlib wiki!
 
 
 [PBLAS](https://github.com/TianXiaPy/doc/wiki/PBLAS)
+
+[cublasMpGemm](https://github.com/TianXiaPy/doc/wiki/cuBLASMpGemm%E9%80%86%E5%90%91)
