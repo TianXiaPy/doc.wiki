@@ -194,3 +194,7 @@ ZeRO / FSDP 类似思想
 # Point-to-point
 
 ## ncclSend 和 ncclRecv
+
+
+# Performance
+NCCL 集体所获得的性能取决于计算机的具体拓扑结构。在最好的情况下，所有GPU共享对等访问。这在配备少量GPU的工作站中最为常见。大型服务器通常配备双CPU，有些GPU则分隔在不同的IO集线器上
